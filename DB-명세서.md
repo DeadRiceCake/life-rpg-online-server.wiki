@@ -16,6 +16,7 @@
 | column name                  | data type     | Constraints | default value     | description                             |
 | ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
 | id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| user_id                      | varchar(36)   | FK          |                   | fk 컬럼 (user)                          |
 | nickname                     | varchar(20)   | NOT NULL    |                   | 캐릭터 닉네임                            |
 | job                          | varchar(20)   | NOT NULL    | 'citizen'         | 직업(클래스)                             |
 | level                        | int(11)       | NOT NULL    | 1                 | 레벨                                    |
@@ -39,6 +40,7 @@
 | received_daily_todo_reward   | int(11)       | NOT NULL    | 0                 | 일간 todo 보상 수령 횟수                 |
 | max_weekly_todo_reward       | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 한도                      |
 | received_weekly_todo_reward  | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 수령 횟수                 |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 주간 todo 보상 수령 횟수                 |
 
 # shop
 # item
