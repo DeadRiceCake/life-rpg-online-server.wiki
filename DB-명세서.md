@@ -1,15 +1,45 @@
 # user
 | column name       | data type     | Constraints | default value     | description                             |
 | ----------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
-| id                | varchar(36)   | PK          | uuid()            | pk 컬럼                                  |
+| id                | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
 | join_by           | varchar(10)   | NOT NULL    |                   | 회원가입 경로(로컬, 구글 등...)           |
+| email             | varchar(40)   | NOT NULL    |                   | 이메일                                   |
 | sns_key           | varchar(255)  |             |                   | 외부 회원가입시 인증 키                   |
+| password          | varchar(255)  |             | NULL              | (로컬 로그인의 경우) 비밀번호             |
+| role              | varchar(10)   | NOT NULL    | USER              | 권한 종류                                |
 | status            | varchar(10)   | NOT NULL    | 'NORMAL'          | 상태값(일반, 탈퇴, 휴면 등...)            |
-| last_logged_in_at | TIMESTAMP     |             | CURRENT_TIMESTAMP | 마지막 접속 일자                          |
+| last_logged_in_at | TIMESTAMP     |             | CURRENT_TIMESTAMP | 마지막 접속 일자                         |
 | created_at        | TIMESTAMP     |             | CURRENT_TIMESTAMP | 생성일                                   |
-| deleted_at        | TIMESTAMP     |             | CURRENT_TIMESTAMP | 탈퇴일                                   |
+| updated_at        | TIMESTAMP     |             | CURRENT_TIMESTAMP | 마지막 수정일                            |
 
 # hero
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| nickname                     | varchar(20)   | NOT NULL    |                   | 캐릭터 닉네임                            |
+| job                          | varchar(20)   | NOT NULL    | 'citizen'         | 직업(클래스)                             |
+| level                        | int(11)       | NOT NULL    | 1                 | 레벨                                    |
+| exp                          | int(11)       | NOT NULL    | 0                 | 경험치                                   |
+| max_exp                      | int(11)       | NOT NULL    | 100               | 최대 경험치                              |
+| max_hp                       | int(11)       | NOT NULL    | 100               | 최대 hp                                 |
+| current_hp                   | int(11)       | NOT NULL    | 100               | 현재 hp                                 |
+| max_mp                       | int(11)       | NOT NULL    | 100               | 최대 mp                                 |
+| current_mp                   | int(11)       | NOT NULL    | 100               | 현재 mp                                 |
+| strength                     | int(11)       | NOT NULL    | 10                | 힘                                      |
+| intelligence                 | int(11)       | NOT NULL    | 10                | 지능                                    |
+| dexterity                    | int(11)       | NOT NULL    | 10                | 민첩                                    |
+| dodge                        | int(11)       | NOT NULL    | 0                 | 회피율                                  |
+| critical                     | int(11)       | NOT NULL    | 0                 | 치명율                                  |
+| physical_attack              | int(11)       | NOT NULL    | 10                | 물리공격력                               |
+| magical_attack               | int(11)       | NOT NULL    | 10                | 마법공격력                               |
+| physical_defence             | int(11)       | NOT NULL    | 0                 | 물리방어력                               |
+| magical_defence              | int(11)       | NOT NULL    | 0                 | 마법방어력                               |
+| fatigue                      | int(11)       | NOT NULL    | 0                 | 피로도                                  |
+| max_daily_todo_reward        | int(11)       | NOT NULL    | 0                 | 일간 todo 보상 한도                      |
+| received_daily_todo_reward   | int(11)       | NOT NULL    | 0                 | 일간 todo 보상 수령 횟수                 |
+| max_weekly_todo_reward       | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 한도                      |
+| received_weekly_todo_reward  | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 수령 횟수                 |
+
 # shop
 # item
 # equipment
