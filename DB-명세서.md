@@ -51,6 +51,7 @@
 | type                         | varchar(20)   | NOT NULL    |                   | 장비 타입(helmet, accessories 등...)     |
 | name                         | varchar(30)   | NOT NULL    |                   | 장비 이름                                |
 | rarity                       | varchar(20)   | NOT NULL    |                   | 장비 희귀도(rare, unique 등...)          |
+| level_limit                  | int(11)       | NOT NULL    |                   | 장비 착용 레벨 제한                       |
 | description                  | varchar(20)   | NOT NULL    |                   | 장비 설명                                |
 
 # equipment_stat
@@ -68,12 +69,82 @@
 | hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
 | equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
 
-# inventory
+# inventory_equipment
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
+| acquired_at                  | TIMESTAMP     |             | now()             | 획득 일시                                |
+
+# inventory_item
 # dungeon
 # monster
 # daily_todo
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| display order                | int(11)       | NOT NULL    |                   | 정렬 순서                                |
+| is_done                      | tinyint(1)    | NOT NULL    | 0                 | 완료 여부                                |
+| reward_stat                  | varchar(20)   | NOT NULL    |                   | 완료 시 증가시킬 스탯                     |
+
 # weekly_todo
-# monthly_todo
-# todo_history
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| display order                | int(11)       | NOT NULL    |                   | 정렬 순서                                |
+| is_done                      | tinyint(1)    | NOT NULL    | 0                 | 완료 여부                                |
+| days_to_repeat               | simpleArray   | NOT NULL    |                   | 매주 TODO를 수행해야할 요일들             |
+| days_completed               | simpleArray   |             | NULL              | TODO를 완료한 요일들                      |
+| reward_stat                  | varchar(20)   | NOT NULL    |                   | 완료 시 증가시킬 스탯                     |
+
+# deadline_todo
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| display order                | int(11)       | NOT NULL    |                   | 정렬 순서                                |
+| is_done                      | tinyint(1)    | NOT NULL    | 0                 | 완료 여부                                |
+| deadline                     | TIMESTAMP     | NOT NULL    |                   | 마감기한                                 |
+
+# daily_todo_history
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| reward_stat                  | varchar(20)   | NOT NULL    |                   | 완료 시 증가시킬 스탯                     |
+| completed_at                 | TIMESTAMP     |             | now()             | 완료 일시                                |
+
+# weekly_todo_history
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| days_to_repeat               | simpleArray   | NOT NULL    |                   | 매주 TODO를 수행해야할 요일들             |
+| reward_stat                  | varchar(20)   | NOT NULL    |                   | 완료 시 증가시킬 스탯                     |
+| completed_at                 | TIMESTAMP     |             | now()             | 완료 일시                                |
+
+# deadline_todo_history
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| title                        | varchar(50)   | NOT NULL    |                   | TODO 제목                               |
+| description                  | varchar(255)  |             | NULL              | TODO 설명                               |
+| deadline                     | TIMESTAMP     | NOT NULL    |                   | 마감 기한                                |
+| completed_at                 | TIMESTAMP     |             | now()             | 완료 일시                                |
+
 # battle_history
 # dungeon_clear_history
