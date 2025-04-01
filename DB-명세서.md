@@ -45,7 +45,29 @@
 # shop
 # item
 # equipment
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| type                         | varchar(20)   | NOT NULL    |                   | 장비 타입(helmet, accessories 등...)     |
+| name                         | varchar(30)   | NOT NULL    |                   | 장비 이름                                |
+| rarity                       | varchar(20)   | NOT NULL    |                   | 장비 희귀도(rare, unique 등...)          |
+| description                  | varchar(20)   | NOT NULL    |                   | 장비 설명                                |
+
+# equipment_stat
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
+| type                         | varchar(20)   | NOT NULL    |                   | 스탯 종류(strength, max_hp) 등...        |
+| value                        | int(11)       | NOT NULL    |                   | 스탯 증감 값                             |
+
 # hero_equipment
+| column name                  | data type     | Constraints | default value     | description                             |
+| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
+| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
+| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
+| equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
+
 # inventory
 # dungeon
 # monster
