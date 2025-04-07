@@ -40,7 +40,8 @@
 | received_daily_todo_reward   | int(11)       | NOT NULL    | 0                 | 일간 todo 보상 수령 횟수                 |
 | max_weekly_todo_reward       | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 한도                      |
 | received_weekly_todo_reward  | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 수령 횟수                 |
-| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 주간 todo 보상 수령 횟수                 |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # shop
 # item
