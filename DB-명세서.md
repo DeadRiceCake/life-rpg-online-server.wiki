@@ -54,6 +54,8 @@
 | rarity                       | varchar(20)   | NOT NULL    |                   | 장비 희귀도(rare, unique 등...)          |
 | level_limit                  | int(11)       | NOT NULL    |                   | 장비 착용 레벨 제한                       |
 | description                  | varchar(20)   | NOT NULL    |                   | 장비 설명                                |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # equipment_stat
 | column name                  | data type     | Constraints | default value     | description                             |
@@ -62,6 +64,8 @@
 | equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
 | type                         | varchar(20)   | NOT NULL    |                   | 스탯 종류(strength, max_hp) 등...        |
 | value                        | int(11)       | NOT NULL    |                   | 스탯 증감 값                             |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # hero_equipment
 | column name                  | data type     | Constraints | default value     | description                             |
@@ -69,6 +73,8 @@
 | id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
 | hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
 | equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # inventory_equipment
 | column name                  | data type     | Constraints | default value     | description                             |
@@ -77,6 +83,7 @@
 | hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
 | equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
 | acquired_at                  | TIMESTAMP     |             | now()             | 획득 일시                                |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # inventory_item
 
@@ -87,6 +94,8 @@
 | type                         | varchar(20)   | NOT NULL    |                   | 외형 타입(helmet, accessories 등...)     |
 | name                         | varchar(30)   | NOT NULL    |                   | 외형 이름                                |
 | description                  | varchar(20)   | NOT NULL    |                   | 장비 설명                                |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # hero_appearance
 | column name                  | data type     | Constraints | default value     | description                             |
@@ -94,6 +103,8 @@
 | id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
 | hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
 | appearance_id                | varchar(36)   | FK          |                   | fk 컬럼 (appearance)                    |
+| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
+| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
 # dungeon
 
