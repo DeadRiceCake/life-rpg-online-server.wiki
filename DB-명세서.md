@@ -79,21 +79,13 @@
 | created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
 | updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
-# hero_equipment
-| column name                  | data type     | Constraints | default value     | description                             |
-| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
-| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
-| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
-| equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
-| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
-| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
-
 # inventory_equipment
 | column name                  | data type     | Constraints | default value     | description                             |
 | ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
 | id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
 | hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
 | equipment_id                 | varchar(36)   | FK          |                   | fk 컬럼 (equipment)                     |
+| is_equipped                  | TINYINT(1)    | NOT NULL    | 0                 | 장착 여부                                |
 | acquired_at                  | TIMESTAMP     |             | now()             | 획득 일시                                |
 | updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
@@ -106,15 +98,6 @@
 | type                         | varchar(20)   | NOT NULL    |                   | 외형 타입(helmet, accessories 등...)     |
 | name                         | varchar(30)   | NOT NULL    |                   | 외형 이름                                |
 | description                  | varchar(20)   | NOT NULL    |                   | 장비 설명                                |
-| created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
-| updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
-
-# hero_appearance
-| column name                  | data type     | Constraints | default value     | description                             |
-| ---------------------------- | ------------- | ----------- | ----------------- | --------------------------------------- |
-| id                           | varchar(36)   | PK          | uuid()            | pk 컬럼                                 |
-| hero_id                      | varchar(36)   | FK          |                   | fk 컬럼 (hero)                          |
-| appearance_id                | varchar(36)   | FK          |                   | fk 컬럼 (appearance)                    |
 | created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
 | updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
