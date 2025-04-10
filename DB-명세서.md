@@ -49,7 +49,7 @@
 | equipment_top_id             | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 상의 id       |
 | equipment_bottom_id         | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 하의 id       |
 | equipment_shoulder_id        | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 어깨 id       |
-| equipment_cloak_id           | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 망또 id       |
+| equipment_cloak_id           | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 망토 id       |
 | equipment_weapon_right_id    | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 오른손 무기 id     |
 | equipment_weapon_left_id     | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 왼손 무기 id       |
 | created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
