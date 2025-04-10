@@ -40,6 +40,18 @@
 | received_daily_todo_reward   | int(11)       | NOT NULL    | 0                 | 일간 todo 보상 수령 횟수                 |
 | max_weekly_todo_reward       | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 한도                      |
 | received_weekly_todo_reward  | int(11)       | NOT NULL    | 0                 | 주간 todo 보상 수령 횟수                 |
+| gender                       | varchar(10)   | NOT NULL    |                   | 성별                                    |
+| appearance_skin_id           | varchar(36)   | FK          |                   | fk 컬럼 (appearance) / 피부 id          |
+| appearance_eye_id            | varchar(36)   | FK          |                   | fk 컬럼 (appearance) / 눈 id            |
+| appearance_hair_id           | varchar(36)   | FK          |                   | fk 컬럼 (appearance) / 헤어 id          |
+| appearance_beared_id         | varchar(36)   | FK          |                   | fk 컬럼 (appearance) / 수염 id          |
+| equipment_helmet_id          | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 헬멧 id           |
+| equipment_top_id             | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 상의 id       |
+| equipment_bottoms_id         | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 하의 id       |
+| equipment_shoulder_id        | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 어깨 id       |
+| equipment_cloak_id           | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 갑옷 망또 id       |
+| equipment_weapon_right_id    | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 오른손 무기 id     |
+| equipment_weapon_left_id     | varchar(36)   | FK          |                   | fk 컬럼 (equipment) / 왼손 무기 id       |
 | created_at                   | TIMESTAMP     | NOT NULL    | now()             | 생성일                                  |
 | updated_at                   | TIMESTAMP     | NOT NULL    | now()             | 마지막 수정일                            |
 
